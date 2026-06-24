@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>每日待办清单</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- 认证页 -->
+  <div id="auth-page" class="auth-page"></div>
+
+  <!-- 主应用 -->
+  <div id="app" class="app">
+    <div id="app-header" class="app-header"></div>
+
+    <!-- Tab 切换 -->
+    <div class="tabs">
+      <button class="tab active" data-view="list">📋 列表</button>
+      <button class="tab" data-view="calendar">📅 日历</button>
+    </div>
+
+    <!-- 列表视图 -->
+    <div id="list-view">
+      <div class="add-task">
+        <textarea id="task-content" placeholder="输入任务内容...&#10;也可以点击右侧的 🎤 语音输入" rows="1"></textarea>
+        <div class="add-task-row">
+          <input type="date" id="task-deadline" title="截止日期">
+          <input type="datetime-local" id="task-event-time" title="日程时间（选填）">
+          <select id="task-urgency">
+            <option value="normal">普通</option>
+            <option value="urgent">紧急</option>
+            <option value="very_urgent">非常紧急</option>
+          </select>
+          <select id="task-remind">
+            <option value="1440">提前1天提醒</option>
+            <option value="60">提前1小时提醒</option>
+            <option value="30">提前30分钟提醒</option>
+            <option value="0">不提醒</option>
+          </select>
+          <button id="voice-btn" class="voice-btn">🎤 语音输入</button>
+          <button id="add-task-btn" class="btn btn-primary" style="flex:1">添加</button>
+        </div>
+      </div>
+      <div id="task-list" class="task-list"></div>
+    </div>
+
+    <!-- 日历视图 -->
+    <div id="calendar-view" style="display:none"></div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/calendar.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    (async function() {
+      renderLogin();
+      const ok = await tryAutoLogin();
+      if (!ok) {
+        showAuthPage();
+      }
+    })();
+  </script>
+</body>
+</html>

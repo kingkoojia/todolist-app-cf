@@ -1,0 +1,14 @@
+﻿{
+  "name": "todolist-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "deploy": "npx wrangler pages deploy public --project-name todolist-app",
+    "db:create": "pnpm wrangler d1 create todolist-db",
+    "db:migrate": "pnpm wrangler d1 migrations apply todolist-db --remote",
+    "dev": "pnpm wrangler pages dev public"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
